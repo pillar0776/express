@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>中国邮政·管理者情绪触发点测评 | 领导力压力洞察与赋能</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f0 0%, #dde3df 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+            padding: 24px 20px;
+            color: #1a3a2e;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 30, 20, 0.25);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* 邮政绿色风格头部 */
+        .hero {
+            background: #1a4d2e;
+            padding: 2rem 2rem 1.8rem;
+            color: white;
+            border-bottom: 4px solid #ffb74d;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1:before {
+            content: "📬";
+            font-size: 2rem;
+            background: #ffb74d;
+            width: 44px;
+            height: 44px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffb74d;
+            color: #1a4d2e;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .hero .sub {
+            margin-top: 12px;
+            font-size: 1rem;
+            opacity: 0.9;
+            border-left: 3px solid #ffb74d;
+            padding-left: 16px;
+            font-weight: 400;
+        }
+
+        .questionnaire {
+            padding: 1.8rem 2rem 2rem;
+        }
+
+        .intro-text {
+            background: #eef7f1;
+            padding: 12px 20px;
+            border-radius: 28px;
+            margin-bottom: 28px;
+            font-size: 0.9rem;
+            color: #2a5e44;
+            border: 1px solid #c8e0d2;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .intro-text span:first-child {
+            font-weight: 700;
+            background: #ffb74d30;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #cfdfd7;
+            transition: all 0.2s;
+            padding: 1rem 1.2rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #1f543d;
+            line-height: 1.4;
+            padding-right: 8px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .option-label {
+            background: #f4faf7;
+            border-radius: 40px;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2b6e4e;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid #cde0d6;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        input[type="radio"] {
+            accent-color: #ffb74d;
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .option-label:hover {
+            background: #ffecce;
+            border-color: #ffb74d;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .btn {
+            border: none;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary {
+            background: #1a4d2e;
+            color: white;
+            border: 1px solid #3d8862;
+        }
+
+        .btn-primary:hover {
+            background: #2b6e48;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background: #f0f4f1;
+            color: #2c6b4a;
+            border: 1px solid #cbdcd2;
+        }
+
+        .btn-secondary:hover {
+            background: #e2ebe5;
+            transform: translateY(-1px);
+        }
+
+        .result-area {
+            margin-top: 2rem;
+            border-top: 2px dashed #cbe0d6;
+            padding-top: 1.6rem;
+        }
+
+        .result-card {
+            background: #fefef9;
+            border-radius: 1.8rem;
+            padding: 1.6rem 1.8rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2f0e8;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a4d2e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .dimension-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .dim-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .dim-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .dim-name {
+            color: #2b6e4e;
+        }
+
+        .dim-score {
+            background: #eef2ef;
+            padding: 2px 10px;
+            border-radius: 40px;
+        }
+
+        .progress-bar-bg {
+            background: #e0e9e3;
+            border-radius: 30px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #ffb74d;
+            width: 0%;
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .trigger-focus {
+            background: #fff1e0;
+            border-radius: 1.2rem;
+            padding: 1rem 1.3rem;
+            margin: 1.2rem 0;
+            border-left: 6px solid #ffb74d;
+        }
+
+        .advice-box {
+            background: #eaf4ef;
+            border-radius: 1rem;
+            padding: 1rem 1.3rem;
+            margin-top: 1rem;
+        }
+
+        .risk-level {
+            display: inline-block;
+            background: #1a4d2e20;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem;
+            color: #6f8f7c;
+            border-top: 1px solid #ddebe4;
+            background: #fafdfb;
+        }
+
+        @media (max-width: 620px) {
+            body {
+                padding: 16px 12px;
+            }
+            .questionnaire {
+                padding: 1.2rem;
+            }
+            .option-label {
+                padding: 5px 10px;
+                font-size: 0.75rem;
+            }
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .btn {
+                padding: 8px 20px;
+            }
+        }
+
+        .error-msg {
+            background: #ffe6e5;
+            color: #b13e3e;
+            padding: 10px 18px;
+            border-radius: 50px;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>中国邮政 · 管理者情绪触发点测评</h1>
+        <div class="sub">专为快递物流行业管理者设计 | 洞察旺季压力、团队管理、角色超载与考核焦虑，科学赋能领导力</div>
+    </div>
+    <div class="questionnaire">
+        <div class="intro-text">
+            <span>📋 测评说明</span>
+            <span>请根据近3个月实际管理感受，选择最符合的频率。涵盖运营时效、团队沟通、角色边界及KPI压力四大维度，提交即生成专属情绪地图与调节策略。</span>
+        </div>
+
+        <div id="questionsContainer" class="questions-grid"></div>
+
+        <div id="errorMsg" class="error-msg hidden"></div>
+
+        <div class="action-buttons">
+            <button id="submitBtn" class="btn btn-primary">📊 生成管理者报告</button>
+            <button id="resetBtn" class="btn btn-secondary">🔄 重新测评</button>
+        </div>
+
+        <div id="resultArea" class="result-area"></div>
+    </div>
+    <footer>
+        ✨ 基于快递行业管理者真实场景开发 | 提升情绪韧性，打造高胜任力领导风格
+    </footer>
+</div>
+
+<script>
+    // ----- 维度定义 (管理者适配版) -----
+    const DIMENSIONS = {
+        LOAD: { 
+            name: "📦 运营时效 & 旺季压力", 
+            key: "load", 
+            advice: "✅ 提前制定旺季预案，建立「峰值资源缓冲机制」；利用班前会明确优先级，授权骨干分担现场调度。每日设置“不插电恢复时段”，避免持续高压决策。" 
+        },
+        RELATION: { 
+            name: "🤝 团队管理 & 沟通冲突", 
+            key: "relation", 
+            advice: "✅ 采用「共情式管理」，定期进行一对一倾听会；处理矛盾前先暂停5秒，利用非暴力沟通公式。建立网点“夸夸墙”与轮值小组会，增强团队心理安全感。" 
+        },
+        ROLE: { 
+            name: "⚙️ 角色过载 & 组织期待", 
+            key: "role", 
+            advice: "✅ 绘制岗位职责全景图，向上级主动澄清权责边界；每天列出「必做/可授权/可延期」清单，学会对非核心任务说“暂缓”。善用邮政内部支持资源。" 
+        },
+        PERFORMANCE: { 
+            name: "📊 KPI考核 & 问责压力", 
+            key: "performance", 
+            advice: "✅ 将大指标拆解为日周可控动作，设立“过程激励”；建立复盘档案，从失误中提取改进点而非自责。与同行管理者组成互助小组，降低孤立焦虑。" 
+        }
+    };
+
+    // ---------- 管理者真实情境题库（10题，覆盖快递行业核心痛点）----------
+    const questions = [
+        { text: "面对业务旺季（双11、春节、618等）超负荷转运、加班连轴转，我感到身心透支，情绪绷紧", dimension: "LOAD" },
+        { text: "处理一线快递员/外包人员的抱怨、离职倾向或内部冲突，让我消耗大量情绪能量", dimension: "RELATION" },
+        { text: "上级同时施压多项时效指标（签收率、投诉率、成本控制），我容易焦虑急躁", dimension: "LOAD" },
+        { text: "跨部门协作（客服、分拨中心、调度）时常推诿或沟通成本极高，让我内心烦躁", dimension: "RELATION" },
+        { text: "岗位职责边界模糊，既要管运营、安全又要处理后勤客诉，感觉分身乏术、力不从心", dimension: "ROLE" },
+        { text: "公司频繁推动新系统、新考核规则，难以快速适应，产生强烈的失控感和沮丧", dimension: "ROLE" },
+        { text: "KPI考核（如准时率、丢失损毁率、成本节约）使我精神紧张，甚至影响睡眠", dimension: "PERFORMANCE" },
+        { text: "面对客户升级投诉、监管部门检查或媒体压力，我容易情绪失控或陷入自我否定", dimension: "PERFORMANCE" },
+        { text: "每天处理大量突发状况（车辆故障、人员伤病、天气延误），导致精神高度紧绷易怒", dimension: "LOAD" },
+        { text: "团队执行力不足，同一项规范需要反复强调督促，令我感到愤怒又无助", dimension: "RELATION" }
+    ];
+
+    // 选项分值 0~4
+    const optionValues = [
+        { label: "从不", value: 0 },
+        { label: "很少", value: 1 },
+        { label: "有时", value: 2 },
+        { label: "经常", value: 3 },
+        { label: "总是", value: 4 }
+    ];
+
+    let currentSelections = new Array(questions.length).fill(null);  // 存储每题所选value
+
+    // 渲染题目列表
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        questions.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+            qText.innerText = `${idx+1}. ${q.text}`;
+            card.appendChild(qText);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            optionValues.forEach(opt => {
+                const radioId = `q_${idx}_val_${opt.value}`;
+                const label = document.createElement('label');
+                label.htmlFor = radioId;
+                label.className = 'option-label';
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `question_${idx}`;
+                radio.value = opt.value;
+                radio.id = radioId;
+                if (currentSelections[idx] === opt.value) {
+                    radio.checked = true;
+                }
+                radio.addEventListener('change', (e) => {
+                    currentSelections[idx] = parseInt(e.target.value);
+                    const errDiv = document.getElementById('errorMsg');
+                    if(errDiv && !errDiv.classList.contains('hidden')) errDiv.classList.add('hidden');
+                });
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(` ${opt.label}`));
+                optionsDiv.appendChild(label);
+            });
+            card.appendChild(optionsDiv);
+            container.appendChild(card);
+        });
+    }
+
+    // 验证所有题目是否已答
+    function validateAllAnswered() {
+        for (let i = 0; i < currentSelections.length; i++) {
+            if (currentSelections[i] === null) return false;
+        }
+        return true;
+    }
+
+    // 计算各维度原始总分
+    function computeRawScores() {
+        let dimensionScores = {
+            LOAD: 0,
+            RELATION: 0,
+            ROLE: 0,
+            PERFORMANCE: 0
+        };
+        questions.forEach((q, idx) => {
+            const score = currentSelections[idx];
+            if (score !== null) {
+                dimensionScores[q.dimension] += score;
+            }
+        });
+        return dimensionScores;
+    }
+
+    // 动态获取每个维度最大可能得分（题目数 * 4）
+    function getDimensionMaxScores() {
+        let counts = { LOAD: 0, RELATION: 0, ROLE: 0, PERFORMANCE: 0 };
+        questions.forEach(q => {
+            counts[q.dimension]++;
+        });
+        let maxScores = {};
+        for (let dim in counts) {
+            maxScores[dim] = counts[dim] * 4;
+        }
+        return maxScores;
+    }
+
+    // 展示结果报告（动态计算占比、主要触发点、专属建议）
+    function displayResult() {
+        if (!validateAllAnswered()) {
+            const errDiv = document.getElementById('errorMsg');
+            errDiv.innerText = "⚠️ 您还有未完成的题目，请全部选择后再查看管理者情绪报告。";
+            errDiv.classList.remove('hidden');
+            errDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+        const errDiv = document.getElementById('errorMsg');
+        if(!errDiv.classList.contains('hidden')) errDiv.classList.add('hidden');
+
+        const rawScores = computeRawScores();
+        const maxScoresMap = getDimensionMaxScores();  // {LOAD, RELATION, ROLE, PERFORMANCE} 最大分
+        
+        // 计算每个维度百分比
+        let dimPercent = {};
+        let dimOrderList = [
+            { key: "LOAD", name: DIMENSIONS.LOAD.name, raw: rawScores.LOAD, max: maxScoresMap.LOAD },
+            { key: "RELATION", name: DIMENSIONS.RELATION.name, raw: rawScores.RELATION, max: maxScoresMap.RELATION },
+            { key: "ROLE", name: DIMENSIONS.ROLE.name, raw: rawScores.ROLE, max: maxScoresMap.ROLE },
+            { key: "PERFORMANCE", name: DIMENSIONS.PERFORMANCE.name, raw: rawScores.PERFORMANCE, max: maxScoresMap.PERFORMANCE }
+        ];
+        
+        for (let d of dimOrderList) {
+            dimPercent[d.key] = (d.raw / d.max) * 100;
+        }
+
+        // 找出最高触发维度（百分比最高，可能有并列）
+        let maxPercent = -1;
+        let topDimensions = [];
+        for (let [key, pct] of Object.entries(dimPercent)) {
+            if (pct > maxPercent) {
+                maxPercent = pct;
+                topDimensions = [key];
+            } else if (Math.abs(pct - maxPercent) < 0.01 && pct === maxPercent) {
+                topDimensions.push(key);
+            }
+        }
+
+        // 总体情绪触发风险等级（总分/总分最大可能）
+        const totalScore = rawScores.LOAD + rawScores.RELATION + rawScores.ROLE + rawScores.PERFORMANCE;
+        const maxTotal = maxScoresMap.LOAD + maxScoresMap.RELATION + maxScoresMap.ROLE + maxScoresMap.PERFORMANCE;
+        const totalPercent = (totalScore / maxTotal) * 100;
+        let riskLevel = '';
+        if (totalPercent < 30) riskLevel = '🌱 轻度触发 · 情绪韧性较强，继续保持良好管理节奏';
+        else if (totalPercent < 55) riskLevel = '📌 中度触发 · 部分场景易感，建议针对性调节';
+        else riskLevel = '⚠️ 高度触发 · 情绪耗竭风险偏高，立即关注并采取减压策略';
+
+        // 构建结果html
+        let resultHtml = `
+            <div class="result-card">
+                <div class="result-title">
+                    <span>📋 管理者情绪触发报告</span>
+                    <span class="risk-level">${riskLevel}</span>
+                </div>
+                <div class="dimension-stats">
+        `;
+        
+        // 生成进度条
+        for (let d of dimOrderList) {
+            const pct = (d.raw / d.max) * 100;
+            resultHtml += `
+                <div class="dim-item">
+                    <div class="dim-header">
+                        <span class="dim-name">${d.name}</span>
+                        <span class="dim-score">${d.raw} / ${d.max} (${Math.round(pct)}%)</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" style="width: ${pct}%;"></div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        resultHtml += `</div><div class="trigger-focus">`;
+        
+        // 主要情绪触发点描述
+        const topNames = topDimensions.map(dimKey => {
+            if(dimKey === 'LOAD') return '「运营时效 & 旺季压力」';
+            if(dimKey === 'RELATION') return '「团队管理 & 沟通冲突」';
+            if(dimKey === 'ROLE') return '「角色过载 & 组织期待」';
+            if(dimKey === 'PERFORMANCE') return '「KPI考核 & 问责压力」';
+            return '';
+        }).join('、');
+        
+        resultHtml += `<strong>🔔 核心情绪触发点：</strong> ${topNames}<br>
+        <span style="font-size:0.85rem;">以上维度得分率最高，最容易影响您的管理状态。优先关注以下调节策略：</span>
+        </div>`;
+        
+        // 专属调节锦囊（基于最高维度，若多个则综合建议）
+        let focusAdvice = '';
+        if (topDimensions.length === 1) {
+            const singleKey = topDimensions[0];
+            if(singleKey === 'LOAD') focusAdvice = DIMENSIONS.LOAD.advice;
+            else if(singleKey === 'RELATION') focusAdvice = DIMENSIONS.RELATION.advice;
+            else if(singleKey === 'ROLE') focusAdvice = DIMENSIONS.ROLE.advice;
+            else if(singleKey === 'PERFORMANCE') focusAdvice = DIMENSIONS.PERFORMANCE.advice;
+        } else {
+            focusAdvice = "🔹 多维度情绪压力并发，建议从「时间管理边界」「团队授权沟通」「职责澄清对话」「过程指标重构」四方面综合改善。优先处理得分最高维度的日常小场景，逐步降低情绪负荷。可寻求跨网点管理者交流或参加邮政系统心理支持计划。";
+        }
+        
+        resultHtml += `<div class="advice-box">
+            <strong>💡 专属调节锦囊（管理者版）</strong><br>
+            ${focusAdvice}<br><br>
+            <span style="font-size:0.75rem; color:#3f6b58;">✨ 每日微行动：预留10分钟“减压时间”（深呼吸/短程散步），建立管理者互助茶话会，记录压力日记并标注可控项，提升领导情绪韧性。</span>
+        </div>`;
+        
+        // 额外附总分参考及具体行动指引
+        resultHtml += `<div style="margin-top: 18px; font-size:0.8rem; background:#F1F9F4; padding: 10px 15px; border-radius: 20px; text-align:center;">
+        📌 管理者情绪触发指数 ${Math.round(totalPercent)}%  |  总分 ${totalScore}/${maxTotal}<br>
+        ✨ 测评结果仅用于自我觉察，必要时可联系EAP或与上级探讨工作优化，关爱自身也是卓越领导力的一部分。
+        </div>`;
+        resultHtml += `</div>`;
+        
+        const resultArea = document.getElementById('resultArea');
+        resultArea.innerHTML = resultHtml;
+        resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 重置所有选项和结果区域
+    function resetAllSelections() {
+        currentSelections = new Array(questions.length).fill(null);
+        // 清空所有radio选中状态
+        for (let i = 0; i < questions.length; i++) {
+            const radios = document.getElementsByName(`question_${i}`);
+            radios.forEach(radio => radio.checked = false);
+        }
+        const resultArea = document.getElementById('resultArea');
+        if(resultArea) resultArea.innerHTML = '';
+        const errDiv = document.getElementById('errorMsg');
+        if(errDiv) errDiv.classList.add('hidden');
+    }
+
+    // 绑定按钮事件
+    function bindEvents() {
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        if(submitBtn) submitBtn.addEventListener('click', displayResult);
+        if(resetBtn) resetBtn.addEventListener('click', () => {
+            resetAllSelections();
+        });
+    }
+
+    // 初始化渲染
+    function init() {
+        renderQuestions();
+        bindEvents();
+    }
+    
+    init();
+</script>
+</body>
+</html>
